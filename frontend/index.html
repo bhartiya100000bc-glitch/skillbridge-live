@@ -130,7 +130,7 @@
           <div class="flex items-start sm:items-center gap-2.5">
             <i data-lucide="sparkles" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5 sm:mt-0"></i>
             <p>
-              Matched across top <strong class="font-semibold text-slate-900">India &amp; Global</strong> job portals &amp; company career sites.
+              For <strong class="font-semibold text-slate-900">every role &amp; industry</strong> — matched across India &amp; Global portals and company career sites.
               <span class="text-slate-500">Use Auto-Apply to run automated submissions across connected portals.</span>
             </p>
           </div>
@@ -181,10 +181,14 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <span class="text-slate-400 mr-1">Presets:</span>
-              <button type="button" data-preset="fullstack" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Full Stack</button>
-              <button type="button" data-preset="data" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Data &amp; AI</button>
-              <button type="button" data-preset="devops" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Cloud / DevOps</button>
+              <button type="button" data-preset="hr" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">HR</button>
+              <button type="button" data-preset="finance" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Finance</button>
+              <button type="button" data-preset="sales" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Sales</button>
+              <button type="button" data-preset="marketing" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Marketing</button>
+              <button type="button" data-preset="operations" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Operations</button>
               <button type="button" data-preset="product" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Product</button>
+              <button type="button" data-preset="fullstack" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Engineering</button>
+              <button type="button" data-preset="data" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Data &amp; AI</button>
             </div>
           </div>
 
@@ -193,7 +197,7 @@
           <form id="add-skill-form" class="flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
               <i data-lucide="plus" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="skill-input" type="text" placeholder="Add a skill (e.g., React, Python, SQL, AWS, Figma)..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+              <input id="skill-input" type="text" placeholder="Add any skill (e.g., Talent Acquisition, FP&amp;A, B2B Sales, Excel, React, Operations)..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors shrink-0">
               Add Skill
@@ -503,6 +507,12 @@
           </div>
 
           <div>
+            <label for="prof-api-url" class="block text-xs font-semibold text-slate-700 mb-1">Backend API URL (for Live Company Jobs &amp; Direct Submit)</label>
+            <input id="prof-api-url" type="url" placeholder="http://localhost:4000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+            <p class="text-[11px] text-slate-400 mt-1">Default is <code>http://localhost:4000</code> locally. Change to your Render URL when deployed live.</p>
+          </div>
+
+          <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Resume File</label>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -591,6 +601,246 @@
     })();
 
     const INITIAL_JOBS = [
+      {
+        id: 'fin-in-1',
+        title: 'Finance Manager — FP&A',
+        company: 'Deloitte India (Sample)',
+        geo: 'india',
+        location: 'Mumbai',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹20 – 30 LPA',
+        salarySort: 30,
+        source: 'Naukri',
+        postedDays: 1,
+        experience: '5–9 yrs',
+        skills: ['FP&A', 'Financial Modeling', 'Budgeting & Forecasting', 'Variance Analysis', 'MIS Reporting', 'Excel'],
+        description: 'Lead quarterly budgeting, margin analysis, and executive financial reporting across advisory practices.'
+      },
+      {
+        id: 'fin-gl-1',
+        title: 'Senior Financial Controller',
+        company: 'Unilever Global (Sample)',
+        geo: 'global',
+        location: 'UK',
+        workMode: 'Hybrid',
+        salaryDisplay: '£75k – £98k',
+        salarySort: 120,
+        source: 'LinkedIn',
+        postedDays: 2,
+        experience: '7+ yrs',
+        skills: ['Accounting', 'Audit & Compliance', 'Budgeting & Forecasting', 'SAP', 'Financial Modeling', 'Variance Analysis'],
+        description: 'Oversee statutory reporting, internal controls, and cross-border consolidation for European divisions.'
+      },
+      {
+        id: 'sls-in-1',
+        title: 'Regional Sales Manager — Enterprise B2B',
+        company: 'Salesforce India (Sample)',
+        geo: 'india',
+        location: 'Delhi NCR',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹22 – 35 LPA + Incentives',
+        salarySort: 35,
+        source: 'LinkedIn India',
+        postedDays: 1,
+        experience: '6–10 yrs',
+        skills: ['B2B Sales', 'Enterprise Sales', 'Key Account Management', 'CRM', 'Negotiation', 'Pipeline Management'],
+        description: 'Own enterprise revenue targets, executive renewals, and strategic account expansion across North India.'
+      },
+      {
+        id: 'sls-gl-1',
+        title: 'Business Development Director (APAC)',
+        company: 'HubSpot (Sample)',
+        geo: 'global',
+        location: 'Singapore',
+        workMode: 'Hybrid',
+        salaryDisplay: 'S$125k – S$160k',
+        salarySort: 135,
+        source: 'Greenhouse',
+        postedDays: 2,
+        experience: '7+ yrs',
+        skills: ['Business Development', 'Revenue Growth', 'Enterprise Sales', 'Client Retention', 'Negotiation', 'Salesforce'],
+        description: 'Build strategic partnerships and scale mid-market revenue channels across APAC.'
+      },
+      {
+        id: 'mkt-in-1',
+        title: 'Head of Performance Marketing',
+        company: 'Myntra (Sample)',
+        geo: 'india',
+        location: 'Bengaluru',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹20 – 32 LPA',
+        salarySort: 32,
+        source: 'Instahyre',
+        postedDays: 2,
+        experience: '5–8 yrs',
+        skills: ['Performance Marketing', 'Digital Marketing', 'Google Analytics', 'Campaign Management', 'SEO', 'Lead Generation'],
+        description: 'Scale paid acquisition, CAC efficiency, and full-funnel attribution across web and mobile apps.'
+      },
+      {
+        id: 'mkt-gl-1',
+        title: 'Senior Brand & Content Strategist',
+        company: 'Canva (Sample)',
+        geo: 'global',
+        location: 'Remote Worldwide',
+        workMode: 'Remote',
+        salaryDisplay: '$105k – $135k',
+        salarySort: 130,
+        source: 'RemoteOK',
+        postedDays: 1,
+        experience: '4–8 yrs',
+        skills: ['Brand Management', 'Content Strategy', 'Social Media', 'Market Research', 'Campaign Management', 'Digital Marketing'],
+        description: 'Shape global storytelling, community growth campaigns, and product launch narratives.'
+      },
+      {
+        id: 'ops-in-1',
+        title: 'Operations Manager — Supply Chain',
+        company: 'Amazon India (Sample)',
+        geo: 'india',
+        location: 'Hyderabad',
+        workMode: 'On-site',
+        salaryDisplay: '₹18 – 28 LPA',
+        salarySort: 28,
+        source: 'Naukri',
+        postedDays: 1,
+        experience: '4–8 yrs',
+        skills: ['Operations Management', 'Supply Chain', 'Logistics', 'Inventory Management', 'Process Improvement', 'KPI Tracking'],
+        description: 'Manage fulfillment throughput, vendor SLAs, and lean Six Sigma process improvements.'
+      },
+      {
+        id: 'ops-gl-1',
+        title: 'Global Operations & PMO Lead',
+        company: 'DHL Global (Sample)',
+        geo: 'global',
+        location: 'Europe',
+        workMode: 'Hybrid',
+        salaryDisplay: '€85k – €110k',
+        salarySort: 115,
+        source: 'Indeed',
+        postedDays: 3,
+        experience: '6+ yrs',
+        skills: ['Operations Management', 'Project Management', 'Vendor Management', 'Six Sigma', 'Stakeholder Management', 'KPI Tracking'],
+        description: 'Coordinate cross-regional transformation initiatives and operational excellence programs.'
+      },
+      {
+        id: 'hr-in-1',
+        title: 'Senior HR Manager — People & Culture',
+        company: 'Tata Consultancy Services (Sample)',
+        geo: 'india',
+        location: 'Delhi NCR',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹24 – 36 LPA',
+        salarySort: 36,
+        source: 'Naukri',
+        postedDays: 1,
+        experience: '8–12 yrs',
+        skills: ['Strategic HR Leadership', 'HR Business Partnering', 'Workforce Planning', 'Employee Relations', 'Performance Management', 'Change Management'],
+        description: 'Lead regional HR strategy, succession planning, and employee engagement across enterprise delivery units.'
+      },
+      {
+        id: 'hr-in-2',
+        title: 'HR Manager — Business Partner (HRBP)',
+        company: 'Infosys (Sample)',
+        geo: 'india',
+        location: 'Bengaluru',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹18 – 26 LPA',
+        salarySort: 26,
+        source: 'LinkedIn India',
+        postedDays: 2,
+        experience: '5–9 yrs',
+        skills: ['HR Business Partnering', 'Talent Acquisition', 'Employee Engagement', 'Performance Management', 'Stakeholder Management', 'HR Operations'],
+        description: 'Partner with business unit leaders on retention, performance cycles, onboarding, and talent development.'
+      },
+      {
+        id: 'hr-in-3',
+        title: 'Senior HR Manager — Compliance & Operations',
+        company: 'Flipkart (Sample)',
+        geo: 'india',
+        location: 'Mumbai',
+        workMode: 'On-site',
+        salaryDisplay: '₹22 – 32 LPA',
+        salarySort: 32,
+        source: 'Naukri',
+        postedDays: 1,
+        experience: '7–11 yrs',
+        skills: ['HR Operations', 'Statutory Compliance', 'Labor Law Compliance', 'POSH Compliance', 'Payroll Coordination', 'Employee Relations'],
+        description: 'Oversee multi-site HR operations, statutory & labor law compliance, grievance handling, and payroll governance.'
+      },
+      {
+        id: 'hr-in-4',
+        title: 'HR Manager — Talent & Total Rewards',
+        company: 'HCLTech (Sample)',
+        geo: 'india',
+        location: 'Delhi NCR',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹16 – 24 LPA',
+        salarySort: 24,
+        source: 'Instahyre',
+        postedDays: 3,
+        experience: '5–8 yrs',
+        skills: ['Talent Acquisition', 'Compensation & Benefits', 'HR Policies', 'People Analytics', 'Recruitment Strategy', 'Learning & Development'],
+        description: 'Design competitive compensation bands, hiring pipelines, and learning programs for high-growth teams.'
+      },
+      {
+        id: 'hr-in-5',
+        title: 'Lead HR Business Partner (Remote India)',
+        company: 'Freshworks (Sample)',
+        geo: 'india',
+        location: 'Remote India',
+        workMode: 'Remote',
+        salaryDisplay: '₹26 – 38 LPA',
+        salarySort: 38,
+        source: 'LinkedIn India',
+        postedDays: 1,
+        experience: '7–12 yrs',
+        skills: ['HR Business Partnering', 'People Analytics', 'Organizational Development', 'Leadership Development', 'Performance Management', 'HRIS'],
+        description: 'Drive org design, leadership coaching, and people analytics dashboards across distributed product teams.'
+      },
+      {
+        id: 'hr-gl-1',
+        title: 'Senior HR Manager — Global Operations',
+        company: 'Siemens Global (Sample)',
+        geo: 'global',
+        location: 'Remote Worldwide',
+        workMode: 'Remote',
+        salaryDisplay: '$115k – $150k',
+        salarySort: 145,
+        source: 'LinkedIn',
+        postedDays: 1,
+        experience: '8–12 yrs',
+        skills: ['Global HR Operations', 'Strategic HR Leadership', 'Change Management', 'Compensation & Benefits', 'Workforce Planning', 'HRIS'],
+        description: 'Harmonize HR governance, global mobility, and total rewards programs across APAC and EMEA.'
+      },
+      {
+        id: 'hr-gl-2',
+        title: 'People Partner Manager (APAC)',
+        company: 'Shopee (Sample)',
+        geo: 'global',
+        location: 'Singapore',
+        workMode: 'Hybrid',
+        salaryDisplay: 'S$110k – S$145k',
+        salarySort: 120,
+        source: 'Indeed',
+        postedDays: 2,
+        experience: '6–10 yrs',
+        skills: ['HR Business Partnering', 'Talent Management', 'Employee Relations', 'Performance Management', 'People Analytics', 'Stakeholder Management'],
+        description: 'Partner with senior leadership in Singapore and India hubs on workforce planning and retention.'
+      },
+      {
+        id: 'hr-gl-3',
+        title: 'Head of People — Regional Hub',
+        company: 'Noon (Sample)',
+        geo: 'global',
+        location: 'UAE',
+        workMode: 'Hybrid',
+        salaryDisplay: '$105k – $140k (Tax-free)',
+        salarySort: 140,
+        source: 'LinkedIn',
+        postedDays: 3,
+        experience: '8+ yrs',
+        skills: ['Strategic HR Leadership', 'Talent Acquisition', 'Organizational Development', 'Culture Transformation', 'HR Budget Management', 'Labor Relations'],
+        description: 'Lead end-to-end HR operations, executive hiring, and culture transformation across regional teams.'
+      },
       {
         id: 'in-1',
         title: 'Senior Full Stack Engineer',
@@ -833,7 +1083,12 @@
       fullstack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'AWS'],
       data: ['Python', 'SQL', 'Machine Learning', 'PyTorch', 'LLMs', 'A/B Testing'],
       devops: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'CI/CD', 'Go'],
-      product: ['Product Strategy', 'SQL', 'Analytics', 'A/B Testing', 'Roadmapping', 'Figma']
+      product: ['Product Strategy', 'SQL', 'Analytics', 'A/B Testing', 'Roadmapping', 'Figma'],
+      hr: ['HR Business Partnering', 'Talent Acquisition', 'Employee Relations', 'Performance Management', 'Compensation & Benefits', 'HR Operations', 'Statutory Compliance', 'Workforce Planning', 'People Analytics', 'Leadership Development'],
+      finance: ['FP&A', 'Financial Modeling', 'Budgeting & Forecasting', 'Accounting', 'GST & Taxation', 'Audit & Compliance', 'SAP', 'Excel', 'Variance Analysis', 'MIS Reporting'],
+      sales: ['B2B Sales', 'Key Account Management', 'Enterprise Sales', 'CRM', 'Negotiation', 'Pipeline Management', 'Revenue Growth', 'Business Development', 'Client Retention', 'Salesforce'],
+      marketing: ['Digital Marketing', 'Performance Marketing', 'SEO', 'Content Strategy', 'Brand Management', 'Google Analytics', 'Social Media', 'Campaign Management', 'Lead Generation', 'Market Research'],
+      operations: ['Operations Management', 'Supply Chain', 'Process Improvement', 'Vendor Management', 'Logistics', 'Inventory Management', 'Six Sigma', 'KPI Tracking', 'Project Management', 'Stakeholder Management']
     };
 
     const GEO_LOCATIONS = {
@@ -1016,6 +1271,18 @@
         .map(j => ({ ...j, match: computeMatch(j), connected: isSourceConnected(j.source) }))
         .filter(j => j.match.score >= state.autoApply.minMatch)
         .sort((a, b) => b.match.score - a.match.score);
+    }
+
+    let uploadedResumeFile = null;
+    function getApiUrl() {
+      try {
+        const fallbackApi = (location.hostname.endsWith('vercel.app') ? 'https://skillbridge-live-upr1.onrender.com' : 'http://localhost:4000');
+        const saved = localStorage.getItem('skillbridge_api_url');
+        const chosen = (saved && !(location.hostname.endsWith('vercel.app') && saved.includes('localhost'))) ? saved : fallbackApi;
+        return chosen.replace(/\/$/, '');
+      } catch (e) {
+        return 'http://localhost:4000';
+      }
     }
 
     function escapeHtml(str) {
@@ -1412,6 +1679,8 @@
       document.getElementById('prof-notice').value = state.profile.notice || '30 Days';
       document.getElementById('prof-linkedin').value = state.profile.linkedin || '';
       document.getElementById('prof-resume-name').textContent = state.profile.resumeName || 'Resume_2026.pdf';
+      const apiEl = document.getElementById('prof-api-url');
+      if (apiEl) apiEl.value = getApiUrl();
     }
 
     function openModal(title, subtitle, bodyHtml) {
@@ -1501,6 +1770,7 @@
       const job = state.jobs.find(j => j.id === jobId);
       if (!job) return;
       const match = computeMatch(job);
+      const isLiveAts = (job.ats === 'greenhouse' || job.ats === 'lever') && job.externalJobId && job.boardToken;
       const defaultNote = `Hi ${job.company} Hiring Team,\n\nI'm excited to apply for the ${job.title} role. With ${state.profile.experience} of experience and strong hands-on skills in ${match.matched.length ? match.matched.join(', ') : state.skills.slice(0, 3).join(', ')}, I'd love to contribute to your team.\n\nBest,\n${state.profile.name}`;
 
       const html = `
@@ -1511,11 +1781,18 @@
               <span class="text-emerald-700 font-semibold">${match.score}% Skill Match</span>
             </div>
             <p class="text-slate-600">${escapeHtml(state.profile.name)} &middot; ${escapeHtml(state.profile.email)} &middot; ${escapeHtml(state.profile.phone)}</p>
-            <p class="text-slate-500">Resume: <strong class="text-slate-700">${escapeHtml(state.profile.resumeName)}</strong> &middot; Notice: ${escapeHtml(state.profile.notice)}</p>
+            <p class="text-slate-500">Resume: <strong class="text-slate-700">${escapeHtml(state.profile.resumeName)}</strong> ${uploadedResumeFile ? '<span class="text-emerald-600">(File attached)</span>' : '<span class="text-amber-600">(Upload in Profile tab to send real PDF/DOCX)</span>'}</p>
           </div>
 
+          ${job.applyUrl ? `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs">
+              <span class="text-indigo-800 font-medium truncate">Live Company Page: ${escapeHtml(job.source)}</span>
+              <a href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-semibold hover:bg-indigo-100">Open Portal &#8599;</a>
+            </div>
+          ` : ''}
+
           <div>
-            <label for="apply-note" class="block text-xs font-semibold text-slate-700 mb-1">Tailored Pitch (Sent with ATS Payload)</label>
+            <label for="apply-note" class="block text-xs font-semibold text-slate-700 mb-1">Tailored Cover Note</label>
             <textarea id="apply-note" rows="4" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">${escapeHtml(defaultNote)}</textarea>
           </div>
 
@@ -1525,7 +1802,7 @@
             <button type="button" id="apply-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
             <button type="submit" id="apply-submit-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm">
               <i data-lucide="send" class="w-4 h-4"></i>
-              <span>Submit Direct Application</span>
+              <span>${isLiveAts ? 'Submit via Backend ATS' : 'Track &amp; Open Portal'}</span>
             </button>
           </div>
         </form>
@@ -1533,25 +1810,67 @@
       openModal(`Direct Apply — ${job.company}`, `${job.title} via ${job.source}`, html);
 
       document.getElementById('apply-cancel-btn').addEventListener('click', closeModal);
-      document.getElementById('direct-apply-form').addEventListener('submit', e => {
+      document.getElementById('direct-apply-form').addEventListener('submit', async e => {
         e.preventDefault();
         const submitBtn = document.getElementById('apply-submit-btn');
         const prog = document.getElementById('apply-progress');
+        const note = document.getElementById('apply-note').value.trim();
         submitBtn.disabled = true;
         submitBtn.textContent = 'Submitting...';
         prog.classList.remove('hidden');
-        prog.innerHTML = `<p>1. Verifying profile &amp; ${escapeHtml(state.profile.resumeName)}...</p>`;
 
-        setTimeout(() => {
-          prog.innerHTML += `<p>2. Dispatching direct ATS payload to ${escapeHtml(job.source)}...</p>`;
-        }, 350);
+        if (isLiveAts) {
+          const apiUrl = getApiUrl();
+          prog.innerHTML = `<p>Sending real ${escapeHtml(job.ats)} application to ${escapeHtml(apiUrl)}...</p>`;
+          try {
+            const parts = (state.profile.name || 'Candidate').trim().split(/\s+/);
+            const form = new FormData();
+            form.append('boardToken', job.boardToken);
+            form.append('jobId', job.externalJobId);
+            form.append('firstName', parts[0] || 'Candidate');
+            form.append('lastName', parts.slice(1).join(' ') || '-');
+            form.append('name', state.profile.name || 'Candidate');
+            form.append('email', state.profile.email || '');
+            form.append('phone', state.profile.phone || '');
+            form.append('linkedin', state.profile.linkedin || '');
+            form.append('coverLetter', note);
+            if (uploadedResumeFile) form.append('resume', uploadedResumeFile);
 
+            const endpoint = job.ats === 'lever' ? `${apiUrl}/api/apply/lever` : `${apiUrl}/api/apply/greenhouse`;
+            const res = await fetch(endpoint, { method: 'POST', body: form });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              prog.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-medium text-amber-900 space-y-2';
+              prog.innerHTML = `<p>${escapeHtml(data.error || 'ATS blocked direct server submit (CAPTCHA or API key required).')}</p>` +
+                (job.applyUrl ? `<a href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Open Company Page &amp; Autofill &#8599;</a>` : '');
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Retry';
+              return;
+            }
+            recordApplication(job, match.score, 'Live ATS API');
+            closeModal();
+            renderAll();
+            showToast(`Real application submitted to ${job.company} via ${job.ats}!`);
+            return;
+          } catch (err) {
+            prog.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-medium text-amber-900 space-y-2';
+            prog.innerHTML = `<p>Could not reach backend at ${escapeHtml(apiUrl)}. Make sure <code>npm start</code> is running, or open the company portal directly.</p>` +
+              (job.applyUrl ? `<a href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Open Company Page &#8599;</a>` : '');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Retry';
+            return;
+          }
+        }
+
+        // External / curated listing fallback: open live URL if available and log application
+        prog.innerHTML = `<p>Recording application${job.applyUrl ? ' and opening live company portal' : ''}...</p>`;
         setTimeout(() => {
+          if (job.applyUrl) window.open(job.applyUrl, '_blank', 'noopener,noreferrer');
           recordApplication(job, match.score, 'Direct Apply');
           closeModal();
           renderAll();
-          showToast(`Directly applied to ${job.company} (${job.title}) via ${job.source}`);
-        }, 800);
+          showToast(job.applyUrl ? `Opened ${job.company} portal — use Chrome Extension to autofill!` : `Recorded application to ${job.company}.`);
+        }, 450);
       });
     }
 
@@ -1616,50 +1935,85 @@
     async function fetchLiveRemoteJobs() {
       const btn = document.getElementById('btn-sync-live');
       const label = document.getElementById('sync-live-label');
-      if (state.liveFetched) {
-        showToast('Live global remote listings are already synced.');
-        return;
-      }
       btn.disabled = true;
       label.textContent = 'Syncing...';
+      const apiUrl = getApiUrl();
       try {
-        const res = await fetch('https://remotive.com/api/remote-jobs?limit=8');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const queryTerm = encodeURIComponent(state.search.trim() || state.skills[0] || '');
+        const res = await fetch(`${apiUrl}/api/jobs?geo=all${queryTerm ? '&q=' + queryTerm : ''}`);
+        if (!res.ok) throw new Error('Backend HTTP ' + res.status);
         const data = await res.json();
-        const incoming = (data.jobs || []).slice(0, 6).map((item, idx) => {
-          const locText = item.candidate_required_location || 'Remote Worldwide';
-          const isIndia = /india/i.test(locText);
-          const tags = Array.isArray(item.tags) && item.tags.length
-            ? item.tags.slice(0, 5).map(t => t.charAt(0).toUpperCase() + t.slice(1))
-            : ['Remote', 'Software', 'APIs'];
-          return {
-            id: 'live-' + (item.id || idx),
-            title: item.title || 'Remote Role',
-            company: item.company_name || 'Global Tech',
-            geo: isIndia ? 'india' : 'global',
-            location: isIndia ? 'Remote India' : 'Remote Worldwide',
-            workMode: 'Remote',
-            salaryDisplay: item.salary || 'Competitive (Global)',
-            salarySort: 145,
-            source: 'Remotive (Live)',
-            postedDays: 0,
-            experience: item.job_type ? item.job_type.replace('_', ' ') : 'Full-time',
-            skills: tags,
-            description: (item.category ? `[${item.category}] ` : '') + 'Live remote listing fetched via Remotive public API.'
-          };
-        });
+        const incoming = (data.jobs || []).map((item, idx) => ({
+          id: item.id || ('live-' + idx),
+          ats: item.ats || 'external',
+          boardToken: item.boardToken || '',
+          externalJobId: item.externalJobId || '',
+          applyUrl: item.applyUrl || '',
+          title: item.title || 'Open Role',
+          company: item.company || 'Company',
+          geo: item.geo === 'india' ? 'india' : 'global',
+          location: item.location || 'Remote',
+          workMode: item.workMode || 'Remote',
+          salaryDisplay: item.salaryDisplay || 'See Company Portal',
+          salarySort: item.geo === 'india' ? 35 : 150,
+          source: item.source || 'Live Feed',
+          postedDays: typeof item.postedDays === 'number' ? item.postedDays : 1,
+          experience: item.experience || 'Full-time',
+          skills: Array.isArray(item.skills) && item.skills.length ? item.skills : ['Software'],
+          description: item.description || 'Live opening from company portal.'
+        }));
         if (incoming.length > 0) {
-          state.jobs = [...incoming, ...state.jobs];
+          const existingIds = new Set(incoming.map(j => j.id));
+          state.jobs = [...incoming, ...state.jobs.filter(j => !existingIds.has(j.id))];
           state.liveFetched = true;
-          label.textContent = 'Live Jobs Synced';
+          label.textContent = `Synced (${incoming.length} Live)`;
           renderAll();
-          showToast(`Synced ${incoming.length} live remote jobs from Remotive!`);
-        } else {
-          throw new Error('No jobs returned');
+          showToast(`Loaded ${incoming.length} live company jobs from ${apiUrl}!`);
+          return;
         }
-      } catch (err) {
-        label.textContent = 'Fetch Live Remote Jobs';
-        showToast('Live API unavailable right now — showing curated India & Global listings.');
+        throw new Error('No jobs returned from backend');
+      } catch (backendErr) {
+        try {
+          const res = await fetch('https://remotive.com/api/remote-jobs?limit=8');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const incoming = (data.jobs || []).slice(0, 6).map((item, idx) => {
+            const locText = item.candidate_required_location || 'Remote Worldwide';
+            const isIndia = /india/i.test(locText);
+            const tags = Array.isArray(item.tags) && item.tags.length
+              ? item.tags.slice(0, 5).map(t => t.charAt(0).toUpperCase() + t.slice(1))
+              : ['Remote', 'Software', 'APIs'];
+            return {
+              id: 'live-' + (item.id || idx),
+              ats: 'external',
+              applyUrl: item.url || '',
+              title: item.title || 'Remote Role',
+              company: item.company_name || 'Global Tech',
+              geo: isIndia ? 'india' : 'global',
+              location: isIndia ? 'Remote India' : 'Remote Worldwide',
+              workMode: 'Remote',
+              salaryDisplay: item.salary || 'Competitive (Global)',
+              salarySort: 145,
+              source: 'Remotive (Live)',
+              postedDays: 0,
+              experience: item.job_type ? item.job_type.replace('_', ' ') : 'Full-time',
+              skills: tags,
+              description: (item.category ? `[${item.category}] ` : '') + 'Live remote listing fetched via Remotive public API.'
+            };
+          });
+          if (incoming.length > 0) {
+            state.jobs = [...incoming, ...state.jobs.filter(j => !j.id.startsWith('live-'))];
+            state.liveFetched = true;
+            label.textContent = 'Live Jobs Synced';
+            renderAll();
+            showToast(`Backend offline — synced ${incoming.length} live remote jobs from Remotive.`);
+          } else {
+            throw new Error('No jobs returned');
+          }
+        } catch (err) {
+          label.textContent = 'Fetch Live Remote Jobs';
+          showToast('Start your backend (localhost:4000) to pull live Greenhouse & company jobs.');
+        }
       } finally {
         btn.disabled = false;
       }
@@ -1958,6 +2312,7 @@
     document.getElementById('prof-resume-input').addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      uploadedResumeFile = file;
       state.profile.resumeName = file.name;
       document.getElementById('prof-resume-name').textContent = file.name;
       saveState();
@@ -1976,6 +2331,11 @@
         notice: document.getElementById('prof-notice').value,
         linkedin: document.getElementById('prof-linkedin').value.trim()
       };
+      const apiVal = (document.getElementById('prof-api-url')?.value || '').trim();
+      if (apiVal) {
+        try { localStorage.setItem('skillbridge_api_url', apiVal.replace(/\/$/, '')); } catch (err) {}
+        window.SKILLBRIDGE_API_URL = apiVal.replace(/\/$/, '');
+      }
       saveState();
       showToast('Direct-Apply profile saved!');
     });
