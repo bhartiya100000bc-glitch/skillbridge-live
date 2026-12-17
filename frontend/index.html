@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SkillBridge" />
+  <title>SkillBridge Jobs — India &amp; Global Auto-Apply Web &amp; Mobile App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide { animation: fadeSlide 0.2s ease-out forwards; }
+    body.mobile-preview-mode {
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    body.mobile-preview-mode #app-shell {
+      width: 100%;
+      max-width: 412px;
+      min-height: calc(100vh - 32px);
+      background: #f8fafc;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 6px solid #1e293b;
+      position: relative;
+    }
+    body.mobile-preview-mode #desktop-nav { display: none !important; }
+    body.mobile-preview-mode #mobile-bottom-nav { display: flex !important; position: sticky; bottom: 0; }
+    body.mobile-preview-mode #jobs-grid { grid-template-columns: 1fr !important; }
+  </style>
+  <link rel="manifest" href="/manifest.json" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+    window.SKILLBRIDGE_API_URL = localStorage.getItem('skillbridge_api_url') || 'http://localhost:4000';
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="briefcase" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900">SkillBridge</span>
+            <span class="hidden sm:inline-block ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">Web + App</span>
+          </div>
+        </div>
+
+        <nav id="desktop-nav" class="hidden sm:flex items-center gap-1" aria-label="Main navigation">
+          <button id="nav-discover" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Jobs</span>
+          </button>
+          <button id="nav-autoapply" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            <span>Auto-Apply</span>
+            <span id="nav-auto-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </button>
+          <button id="nav-applications" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Applied</span>
+            <span id="nav-app-count" class="ml-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0</span>
+          </button>
+          <button id="nav-profile" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-toggle-mobile" type="button" title="Switch Web / Mobile App view" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span id="toggle-mobile-label">Mobile App</span>
+          </button>
+          <button id="btn-install-pwa" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Install App</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 sm:pb-8 space-y-6">
+
+      <!-- DISCOVER VIEW -->
+      <section id="view-discover" class="space-y-5">
+
+        <!-- Info Banner -->
+        <div class="bg-brand-50/70 border border-brand-100 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-700">
+          <div class="flex items-start sm:items-center gap-2.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5 sm:mt-0"></i>
+            <p>
+              Matched across top <strong class="font-semibold text-slate-900">India &amp; Global</strong> job portals &amp; company career sites.
+              <span class="text-slate-500">Use Auto-Apply to run automated submissions across connected portals.</span>
+            </p>
+          </div>
+          <button id="btn-sync-live" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-brand-200 text-brand-700 font-medium text-xs hover:bg-brand-50 transition-colors">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span id="sync-live-label">Fetch Live Remote Jobs</span>
+          </button>
+        </div>
+
+        <!-- Geography Tabs & Region Sub-pills -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="inline-flex p-1 bg-slate-100 rounded-xl w-full md:w-auto" role="tablist" aria-label="Geography filter">
+              <button type="button" data-geo="all" class="geo-tab flex-1 md:flex-none px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="globe-2" class="w-4 h-4"></i>
+                <span>All Regions</span>
+                <span id="count-geo-all" class="text-xs px-1.5 py-0.5 rounded-full bg-white/80 text-slate-600">0</span>
+              </button>
+              <button type="button" data-geo="india" class="geo-tab flex-1 md:flex-none px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+                <span>🇮🇳</span>
+                <span>India</span>
+                <span id="count-geo-india" class="text-xs px-1.5 py-0.5 rounded-full bg-white/80 text-slate-600">0</span>
+              </button>
+              <button type="button" data-geo="global" class="geo-tab flex-1 md:flex-none px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+                <span>🌍</span>
+                <span>Global</span>
+                <span id="count-geo-global" class="text-xs px-1.5 py-0.5 rounded-full bg-white/80 text-slate-600">0</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span id="trusted-sources-hint">Sources: Naukri, Instahyre, Hirist, LinkedIn, Greenhouse, Lever, RemoteOK</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Location Pills -->
+          <div id="location-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+
+        <!-- Skills Matcher Panel -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="cpu" class="w-4 h-4 text-brand-600"></i>
+              <h2 class="text-sm font-semibold text-slate-900">Your Active Skills</h2>
+              <span id="active-skills-count" class="text-xs font-medium text-slate-500">(0 skills)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-slate-400 mr-1">Presets:</span>
+              <button type="button" data-preset="fullstack" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Full Stack</button>
+              <button type="button" data-preset="data" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Data &amp; AI</button>
+              <button type="button" data-preset="devops" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Cloud / DevOps</button>
+              <button type="button" data-preset="product" class="preset-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Product</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" id="skills-chip-list"></div>
+
+          <form id="add-skill-form" class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="plus" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="skill-input" type="text" placeholder="Add a skill (e.g., React, Python, SQL, AWS, Figma)..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors shrink-0">
+              Add Skill
+            </button>
+          </form>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-4 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="search-input" type="text" placeholder="Search title, company, or skill..." class="w-full pl-10 pr-3 py-2.5 text-sm bg-white rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+          </div>
+          <div class="lg:col-span-3">
+            <select id="filter-source" aria-label="Filter by source website" class="w-full px-3 py-2.5 text-sm bg-white rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500"></select>
+          </div>
+          <div class="lg:col-span-2">
+            <select id="filter-mode" aria-label="Filter by work mode" class="w-full px-3 py-2.5 text-sm bg-white rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+              <option value="all">All Modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </div>
+          <div class="lg:col-span-3 flex gap-2">
+            <select id="sort-select" aria-label="Sort jobs" class="flex-1 px-3 py-2.5 text-sm bg-white rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+              <option value="match">Sort: Best Skill Match</option>
+              <option value="recent">Sort: Most Recent</option>
+              <option value="salary">Sort: Highest Salary</option>
+            </select>
+            <button id="btn-saved-only" type="button" title="Toggle saved jobs" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-1.5 text-sm font-medium shrink-0">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Summary & Batch Direct Apply Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p id="results-summary" class="text-sm text-slate-600 font-medium"></p>
+          <div class="flex items-center gap-2">
+            <button id="btn-select-top" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors">
+              Select Top Matches (&ge;60%)
+            </button>
+            <button id="btn-batch-apply" type="button" class="hidden items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              <span id="batch-apply-label">Direct Apply (0)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Job Cards List -->
+        <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Empty State -->
+        <div id="jobs-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900">No matching jobs found</h3>
+          <p class="text-sm text-slate-500 max-w-md mx-auto">Try switching the geography tab, clearing a filter, or adding broader skills to expand your matches.</p>
+          <button id="btn-reset-filters" type="button" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition-colors">
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- AUTO-APPLY ENGINE VIEW -->
+      <section id="view-autoapply" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-slate-900">Auto-Apply Engine &amp; Portal Connectors</h1>
+            <p class="text-sm text-slate-500">Automate job portal and company career page submissions using your saved profile.</p>
+          </div>
+          <button id="btn-run-autoapply" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span id="run-autoapply-label">Run Auto-Apply Queue</span>
+          </button>
+        </div>
+
+        <!-- Honest Production Architecture Notice -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+          <div class="space-y-1">
+            <p class="font-semibold">How Auto-Apply Works Here vs. Live Portals</p>
+            <p class="text-amber-800/90 leading-relaxed">
+              This interactive web &amp; mobile app simulates automated ATS/portal submission locally so you can test rules, connectors, and company career URLs. To submit live applications to third-party portals (Naukri, LinkedIn, Workday) on your behalf, connect a companion browser extension or backend ATS worker (Greenhouse/Lever APIs) with your authenticated session.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Auto-Apply Rules + Custom Company Portal URL -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Rules Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="sliders" class="w-4 h-4 text-brand-600"></i>
+                  <span>Auto-Apply Rules</span>
+                </h2>
+                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                  <input id="rule-enabled" type="checkbox" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+                  <span>Enabled</span>
+                </label>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+                    <span>Minimum Skill Match</span>
+                    <span id="rule-min-match-val" class="font-bold text-brand-600">50%</span>
+                  </div>
+                  <input id="rule-min-match" type="range" min="30" max="90" step="5" value="50" class="w-full accent-indigo-600" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="rule-geo" class="block text-xs font-semibold text-slate-700 mb-1">Target Geography</label>
+                    <select id="rule-geo" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                      <option value="all">India &amp; Global</option>
+                      <option value="india">India Only</option>
+                      <option value="global">Global Only</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="rule-cap" class="block text-xs font-semibold text-slate-700 mb-1">Max Per Run</label>
+                    <select id="rule-cap" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                      <option value="3">3 Jobs</option>
+                      <option value="5">5 Jobs</option>
+                      <option value="10">10 Jobs</option>
+                      <option value="25">25 Jobs</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span id="rule-eligible-preview">0 eligible jobs ready</span>
+                <span class="font-medium text-slate-700">Resume: <span id="rule-resume-label"></span></span>
+              </div>
+            </div>
+
+            <!-- Direct Company Portal URL Auto-Apply -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5">
+              <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
+                <span>Direct Company Portal Auto-Apply</span>
+              </h2>
+              <p class="text-xs text-slate-500">Paste any company career page URL (Greenhouse, Lever, Workday, Ashby, or custom portal) to auto-fill and queue a direct application.</p>
+              <form id="company-portal-form" class="space-y-3">
+                <div>
+                  <label for="portal-url" class="block text-xs font-semibold text-slate-700 mb-1">Company Job URL</label>
+                  <input id="portal-url" type="url" required placeholder="https://boards.greenhouse.io/company/jobs/12345" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+                  <p id="portal-ats-detected" class="text-[11px] text-brand-600 font-medium mt-1 hidden"></p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="portal-company" class="block text-xs font-semibold text-slate-700 mb-1">Company Name</label>
+                    <input id="portal-company" type="text" required placeholder="e.g., Zepto or Stripe" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+                  </div>
+                  <div>
+                    <label for="portal-role" class="block text-xs font-semibold text-slate-700 mb-1">Role Title</label>
+                    <input id="portal-role" type="text" required placeholder="e.g., Software Engineer" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="portal-geo" class="block text-xs font-semibold text-slate-700 mb-1">Geography</label>
+                    <select id="portal-geo" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                      <option value="india">India</option>
+                      <option value="global">Global</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="portal-loc" class="block text-xs font-semibold text-slate-700 mb-1">City / Remote</label>
+                    <input id="portal-loc" type="text" placeholder="Bengaluru / Remote" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                  <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                  <span>Auto-Fill &amp; Submit to Company Portal</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: Portal Connectors + Live Execution Log -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Portal Connectors -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="plug-zap" class="w-4 h-4 text-brand-600"></i>
+                  <span>Job Portals &amp; Company ATS Connectors</span>
+                </h2>
+                <span id="connected-count-label" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">0 Connected</span>
+              </div>
+              <div id="connectors-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Live Activity Log -->
+            <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 shadow-sm p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                <span class="text-xs font-semibold text-slate-300 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  Auto-Apply Worker Log
+                </span>
+                <button id="btn-clear-log" type="button" class="text-[11px] text-slate-400 hover:text-white transition-colors">Clear</button>
+              </div>
+              <div id="autoapply-log" class="font-mono text-[11px] leading-relaxed space-y-1 max-h-56 overflow-y-auto text-slate-300"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICATIONS TRACKER VIEW -->
+      <section id="view-applications" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-slate-900">Direct Applications</h1>
+            <p class="text-sm text-slate-500">Track every application submitted directly or via Auto-Apply.</p>
+          </div>
+          <button id="btn-export-csv" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <p class="text-xs font-medium text-slate-500">Total Applied</p>
+            <p id="stat-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <p class="text-xs font-medium text-slate-500">India Roles</p>
+            <p id="stat-india" class="text-2xl font-bold text-brand-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <p class="text-xs font-medium text-slate-500">Global Roles</p>
+            <p id="stat-global" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <p class="text-xs font-medium text-slate-500">Avg Skill Match</p>
+            <p id="stat-avg-match" class="text-2xl font-bold text-slate-900 mt-1">0%</p>
+          </div>
+        </div>
+
+        <div id="applications-list" class="space-y-3"></div>
+
+        <div id="applications-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
+            <i data-lucide="send" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900">No applications yet</h3>
+          <p class="text-sm text-slate-500 max-w-md mx-auto">Head to Jobs to click Direct Apply, or open Auto-Apply to run automated submissions across connected portals.</p>
+          <button id="btn-go-discover" type="button" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition-colors">
+            Browse Jobs
+          </button>
+        </div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="view-profile" class="hidden max-w-3xl mx-auto space-y-5">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">Direct-Apply Profile</h1>
+          <p class="text-sm text-slate-500">Your details auto-fill every direct application across India, Global, and Company portals.</p>
+        </div>
+
+        <form id="profile-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="prof-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+              <input id="prof-name" type="text" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+            </div>
+            <div>
+              <label for="prof-email" class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <input id="prof-email" type="email" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+            </div>
+            <div>
+              <label for="prof-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+              <input id="prof-phone" type="text" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+            </div>
+            <div>
+              <label for="prof-location" class="block text-xs font-semibold text-slate-700 mb-1">Current Location</label>
+              <input id="prof-location" type="text" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+            </div>
+            <div>
+              <label for="prof-exp" class="block text-xs font-semibold text-slate-700 mb-1">Experience (Years)</label>
+              <input id="prof-exp" type="text" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+            </div>
+            <div>
+              <label for="prof-notice" class="block text-xs font-semibold text-slate-700 mb-1">Notice Period</label>
+              <select id="prof-notice" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+                <option value="Immediate">Immediate</option>
+                <option value="15 Days">15 Days</option>
+                <option value="30 Days">30 Days</option>
+                <option value="60 Days">60 Days</option>
+                <option value="90 Days">90 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="prof-linkedin" class="block text-xs font-semibold text-slate-700 mb-1">LinkedIn / Portfolio URL</label>
+            <input id="prof-linkedin" type="url" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Resume File</label>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="file-text" class="w-5 h-5 text-brand-600 shrink-0"></i>
+                <span id="prof-resume-name" class="text-sm font-medium text-slate-700 truncate">Resume_2026.pdf</span>
+              </div>
+              <label class="cursor-pointer shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors text-center">
+                Upload New PDF/DOCX
+                <input id="prof-resume-input" type="file" accept=".pdf,.doc,.docx" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              Save Profile
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Native-Style Mobile Bottom App Bar -->
+    <nav id="mobile-bottom-nav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 flex items-center justify-around px-2 py-2" aria-label="Mobile navigation">
+      <button type="button" data-mobile-nav="discover" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-semibold">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span>Jobs</span>
+      </button>
+      <button type="button" data-mobile-nav="autoapply" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-semibold">
+        <i data-lucide="bot" class="w-5 h-5"></i>
+        <span>Auto-Apply</span>
+      </button>
+      <button type="button" data-mobile-nav="applications" class="mobile-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-semibold">
+        <i data-lucide="send" class="w-5 h-5"></i>
+        <span>Applied</span>
+        <span id="mobile-app-count" class="absolute -top-0.5 right-1 text-[10px] font-bold px-1.5 rounded-full bg-brand-600 text-white hidden">0</span>
+      </button>
+      <button type="button" data-mobile-nav="profile" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-semibold">
+        <i data-lucide="user-check" class="w-5 h-5"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Direct Apply / Job Details / Install Modal -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modal-panel" class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xl max-h-[90vh] overflow-y-auto animate-fade-slide">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="modal-title" class="text-base font-bold text-slate-900">Direct Apply</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="modal-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 sm:bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium animate-fade-slide">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // Inject inline PWA manifest so the web app is installable as a mobile/desktop app
+    (function setupPwaManifest() {
+      try {
+        const manifest = {
+          name: 'SkillBridge Jobs — India & Global Auto-Apply',
+          short_name: 'SkillBridge',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#4f46e5',
+          description: 'Skill-matched job hunting and auto-apply hub across India and Global portals.'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    const INITIAL_JOBS = [
+      {
+        id: 'in-1',
+        title: 'Senior Full Stack Engineer',
+        company: 'Razorpay',
+        geo: 'india',
+        location: 'Bengaluru',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹28 – 42 LPA',
+        salarySort: 42,
+        source: 'Instahyre',
+        postedDays: 1,
+        experience: '4–7 yrs',
+        skills: ['React', 'Node.js', 'TypeScript', 'PostgreSQL', 'AWS', 'Microservices'],
+        description: 'Build high-throughput merchant checkout and settlement dashboards serving millions of Indian businesses.'
+      },
+      {
+        id: 'in-2',
+        title: 'Frontend Engineer (React / Next.js)',
+        company: 'Swiggy',
+        geo: 'india',
+        location: 'Bengaluru',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹20 – 32 LPA',
+        salarySort: 32,
+        source: 'Naukri',
+        postedDays: 2,
+        experience: '2–5 yrs',
+        skills: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Next.js', 'Performance'],
+        description: 'Own consumer web experiences across Instamart and food delivery with strict Core Web Vitals targets.'
+      },
+      {
+        id: 'in-3',
+        title: 'Data Scientist — Applied ML',
+        company: 'Zomato',
+        geo: 'india',
+        location: 'Delhi NCR',
+        workMode: 'On-site',
+        salaryDisplay: '₹24 – 38 LPA',
+        salarySort: 38,
+        source: 'Hirist',
+        postedDays: 1,
+        experience: '3–6 yrs',
+        skills: ['Python', 'Machine Learning', 'SQL', 'PyTorch', 'NLP', 'A/B Testing'],
+        description: 'Design ranking, ETA prediction, and search relevance models across Hyperpure and Blinkit.'
+      },
+      {
+        id: 'in-4',
+        title: 'Backend Software Engineer (Go / Node)',
+        company: 'CRED',
+        geo: 'india',
+        location: 'Bengaluru',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹26 – 40 LPA',
+        salarySort: 40,
+        source: 'Wellfound',
+        postedDays: 3,
+        experience: '3–6 yrs',
+        skills: ['Node.js', 'Go', 'AWS', 'Kafka', 'PostgreSQL', 'Docker'],
+        description: 'Scale low-latency fintech microservices powering rewards, UPI payments, and credit workflows.'
+      },
+      {
+        id: 'in-5',
+        title: 'Cloud & DevOps Engineer',
+        company: 'Atlassian India',
+        geo: 'india',
+        location: 'Remote India',
+        workMode: 'Remote',
+        salaryDisplay: '₹25 – 38 LPA',
+        salarySort: 38,
+        source: 'LinkedIn India',
+        postedDays: 2,
+        experience: '3–6 yrs',
+        skills: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'CI/CD', 'Python'],
+        description: 'Automate multi-region cloud infrastructure and observability pipelines for enterprise SaaS products.'
+      },
+      {
+        id: 'in-6',
+        title: 'Product Manager — Growth',
+        company: 'PhonePe',
+        geo: 'india',
+        location: 'Pune',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹22 – 34 LPA',
+        salarySort: 34,
+        source: 'Foundit',
+        postedDays: 4,
+        experience: '3–6 yrs',
+        skills: ['Product Strategy', 'SQL', 'Analytics', 'A/B Testing', 'Roadmapping', 'Figma'],
+        description: 'Drive acquisition and retention loops for consumer financial services and insurance products.'
+      },
+      {
+        id: 'in-7',
+        title: 'AI / LLM Application Engineer',
+        company: 'Krutrim',
+        geo: 'india',
+        location: 'Hyderabad',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹22 – 36 LPA',
+        salarySort: 36,
+        source: 'Instahyre',
+        postedDays: 1,
+        experience: '2–5 yrs',
+        skills: ['Python', 'LLMs', 'RAG', 'TypeScript', 'FastAPI', 'AWS'],
+        description: 'Build multilingual AI agents, evaluation harnesses, and enterprise RAG APIs for Indian languages.'
+      },
+      {
+        id: 'in-8',
+        title: 'Full Stack Developer (MERN)',
+        company: 'Nykaa',
+        geo: 'india',
+        location: 'Mumbai',
+        workMode: 'Hybrid',
+        salaryDisplay: '₹16 – 26 LPA',
+        salarySort: 26,
+        source: 'Naukri',
+        postedDays: 5,
+        experience: '2–4 yrs',
+        skills: ['React', 'Node.js', 'MongoDB', 'JavaScript', 'REST APIs', 'Tailwind CSS'],
+        description: 'Develop seller portal tools and storefront discovery components for high-traffic retail campaigns.'
+      },
+      {
+        id: 'gl-1',
+        title: 'Staff Frontend Engineer',
+        company: 'Stripe',
+        geo: 'global',
+        location: 'Remote Worldwide',
+        workMode: 'Remote',
+        salaryDisplay: '$165k – $215k',
+        salarySort: 180,
+        source: 'Greenhouse',
+        postedDays: 1,
+        experience: '5+ yrs',
+        skills: ['React', 'TypeScript', 'JavaScript', 'GraphQL', 'Design Systems', 'Testing'],
+        description: 'Architect developer-facing billing and financial infrastructure interfaces used globally.'
+      },
+      {
+        id: 'gl-2',
+        title: 'Senior Backend Engineer (Python / AI)',
+        company: 'Linear',
+        geo: 'global',
+        location: 'Europe',
+        workMode: 'Remote',
+        salaryDisplay: '€110k – €145k',
+        salarySort: 140,
+        source: 'Lever',
+        postedDays: 2,
+        experience: '4+ yrs',
+        skills: ['TypeScript', 'Node.js', 'PostgreSQL', 'GraphQL', 'Python', 'LLMs'],
+        description: 'Build ultra-fast sync engines and AI-assisted triage workflows for modern engineering teams.'
+      },
+      {
+        id: 'gl-3',
+        title: 'Machine Learning Engineer',
+        company: 'Databricks',
+        geo: 'global',
+        location: 'USA',
+        workMode: 'Hybrid',
+        salaryDisplay: '$175k – $230k',
+        salarySort: 195,
+        source: 'LinkedIn',
+        postedDays: 1,
+        experience: '3–7 yrs',
+        skills: ['Python', 'PyTorch', 'Machine Learning', 'SQL', 'Spark', 'AWS'],
+        description: 'Advance distributed model training and serving infrastructure on the Lakehouse platform.'
+      },
+      {
+        id: 'gl-4',
+        title: 'Platform / Kubernetes Engineer',
+        company: 'Cloudflare',
+        geo: 'global',
+        location: 'UK',
+        workMode: 'Hybrid',
+        salaryDisplay: '£95k – £130k',
+        salarySort: 150,
+        source: 'Greenhouse',
+        postedDays: 3,
+        experience: '3–6 yrs',
+        skills: ['Kubernetes', 'Terraform', 'Go', 'AWS', 'Docker', 'CI/CD'],
+        description: 'Operate global edge orchestration and zero-downtime deployment pipelines across 300+ cities.'
+      },
+      {
+        id: 'gl-5',
+        title: 'Full Stack Product Engineer',
+        company: 'Vercel',
+        geo: 'global',
+        location: 'Remote Worldwide',
+        workMode: 'Remote',
+        salaryDisplay: '$150k – $195k',
+        salarySort: 170,
+        source: 'RemoteOK',
+        postedDays: 2,
+        experience: '3–6 yrs',
+        skills: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Tailwind CSS', 'PostgreSQL'],
+        description: 'Ship developer productivity features, deployment previews, and edge analytics dashboards.'
+      },
+      {
+        id: 'gl-6',
+        title: 'Senior Product Manager — Platform',
+        company: 'Grab',
+        geo: 'global',
+        location: 'Singapore',
+        workMode: 'Hybrid',
+        salaryDisplay: 'S$130k – S$170k',
+        salarySort: 125,
+        source: 'Indeed',
+        postedDays: 4,
+        experience: '4–8 yrs',
+        skills: ['Product Strategy', 'SQL', 'Analytics', 'Roadmapping', 'A/B Testing', 'APIs'],
+        description: 'Lead cross-market marketplace pricing and merchant platform initiatives across Southeast Asia.'
+      },
+      {
+        id: 'gl-7',
+        title: 'Lead Cloud Architect',
+        company: 'Careem',
+        geo: 'global',
+        location: 'UAE',
+        workMode: 'Hybrid',
+        salaryDisplay: '$120k – $155k (Tax-free)',
+        salarySort: 155,
+        source: 'LinkedIn',
+        postedDays: 3,
+        experience: '6+ yrs',
+        skills: ['AWS', 'Kubernetes', 'Microservices', 'Terraform', 'Kafka', 'Docker'],
+        description: 'Define multi-region cloud reliability and FinOps architecture for the Middle East super-app.'
+      }
+    ];
+
+    const DEFAULT_CONNECTORS = [
+      { id: 'Naukri', name: 'Naukri.com', region: 'India', type: 'Browser Extension Bridge', connected: true },
+      { id: 'Instahyre', name: 'Instahyre', region: 'India', type: 'Session Bridge', connected: true },
+      { id: 'Hirist', name: 'Hirist / Foundit', region: 'India', type: 'Browser Extension Bridge', connected: true },
+      { id: 'LinkedIn', name: 'LinkedIn & LinkedIn India', region: 'India + Global', type: 'Easy Apply Extension', connected: true },
+      { id: 'Greenhouse', name: 'Greenhouse (Company Portals)', region: 'Global ATS', type: 'Direct ATS API', connected: true },
+      { id: 'Lever', name: 'Lever & Ashby (Company Portals)', region: 'Global ATS', type: 'Direct ATS API', connected: true },
+      { id: 'Wellfound', name: 'Wellfound & RemoteOK', region: 'India + Global', type: 'Direct Apply Bridge', connected: true },
+      { id: 'Indeed', name: 'Indeed / Workday Portals', region: 'Global', type: 'Autofill Worker', connected: false }
+    ];
+
+    const PRESETS = {
+      fullstack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'AWS'],
+      data: ['Python', 'SQL', 'Machine Learning', 'PyTorch', 'LLMs', 'A/B Testing'],
+      devops: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'CI/CD', 'Go'],
+      product: ['Product Strategy', 'SQL', 'Analytics', 'A/B Testing', 'Roadmapping', 'Figma']
+    };
+
+    const GEO_LOCATIONS = {
+      all: ['All Locations', 'Bengaluru', 'Delhi NCR', 'Remote India', 'Remote Worldwide', 'USA', 'Europe', 'Singapore'],
+      india: ['All Locations', 'Bengaluru', 'Delhi NCR', 'Hyderabad', 'Mumbai', 'Pune', 'Remote India'],
+      global: ['All Locations', 'Remote Worldwide', 'USA', 'UK', 'Europe', 'Singapore', 'UAE']
+    };
+
+    const DEFAULT_STATE = {
+      view: 'discover',
+      geo: 'all',
+      location: 'All Locations',
+      source: 'all',
+      workMode: 'all',
+      sortBy: 'match',
+      search: '',
+      savedOnly: false,
+      mobilePreview: false,
+      skills: ['React', 'TypeScript', 'Node.js', 'Python', 'AWS', 'SQL'],
+      savedIds: [],
+      selectedIds: [],
+      applications: [],
+      jobs: INITIAL_JOBS,
+      liveFetched: false,
+      autoApply: {
+        enabled: true,
+        minMatch: 50,
+        geo: 'all',
+        cap: 5,
+        running: false,
+        connectors: DEFAULT_CONNECTORS,
+        logs: [
+          '[READY] Auto-Apply worker initialized. Configure rules or paste a company career URL to run.'
+        ]
+      },
+      profile: {
+        name: 'Aarav Sharma',
+        email: 'aarav.sharma@example.com',
+        phone: '+91 98765 43210',
+        location: 'Ghaziabad, India',
+        experience: '4 years',
+        notice: '30 Days',
+        linkedin: 'https://linkedin.com/in/aarav-sharma',
+        resumeName: 'Aarav_Sharma_Resume_2026.pdf'
+      }
+    };
+
+    let state = loadState();
+    let toastTimer = null;
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('skillbridge_jobs_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            jobs: INITIAL_JOBS,
+            liveFetched: false,
+            selectedIds: [],
+            mobilePreview: false,
+            autoApply: {
+              ...DEFAULT_STATE.autoApply,
+              ...(parsed.autoApply || {}),
+              running: false,
+              connectors: (parsed.autoApply && Array.isArray(parsed.autoApply.connectors))
+                ? parsed.autoApply.connectors
+                : DEFAULT_CONNECTORS
+            }
+          };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_STATE };
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          skills: state.skills,
+          savedIds: state.savedIds,
+          applications: state.applications,
+          profile: state.profile,
+          autoApply: {
+            enabled: state.autoApply.enabled,
+            minMatch: state.autoApply.minMatch,
+            geo: state.autoApply.geo,
+            cap: state.autoApply.cap,
+            connectors: state.autoApply.connectors,
+            logs: state.autoApply.logs.slice(0, 30)
+          }
+        };
+        localStorage.setItem('skillbridge_jobs_v2', JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+
+    function isSourceConnected(source) {
+      const map = {
+        'Naukri': 'Naukri',
+        'Instahyre': 'Instahyre',
+        'Hirist': 'Hirist',
+        'Foundit': 'Hirist',
+        'LinkedIn': 'LinkedIn',
+        'LinkedIn India': 'LinkedIn',
+        'Greenhouse': 'Greenhouse',
+        'Lever': 'Lever',
+        'Ashby': 'Lever',
+        'Wellfound': 'Wellfound',
+        'RemoteOK': 'Wellfound',
+        'Remotive (Live)': 'Wellfound',
+        'Indeed': 'Indeed'
+      };
+      const key = map[source] || 'Greenhouse';
+      const conn = state.autoApply.connectors.find(c => c.id === key);
+      return conn ? conn.connected : true;
+    }
+
+    function computeMatch(job) {
+      if (!job.skills || job.skills.length === 0) return { score: 50, matched: [], missing: [] };
+      const userSet = new Set(state.skills.map(s => s.trim().toLowerCase()));
+      const matched = [];
+      const missing = [];
+      job.skills.forEach(sk => {
+        if (userSet.has(sk.toLowerCase())) matched.push(sk);
+        else missing.push(sk);
+      });
+      const score = Math.round((matched.length / job.skills.length) * 100);
+      return { score, matched, missing };
+    }
+
+    function getFilteredJobs() {
+      const q = state.search.trim().toLowerCase();
+      const appliedSet = new Set(state.applications.map(a => a.jobId));
+
+      const filtered = state.jobs.filter(job => {
+        if (state.geo !== 'all' && job.geo !== state.geo) return false;
+        if (state.location !== 'All Locations' && job.location !== state.location) return false;
+        if (state.source !== 'all' && job.source !== state.source) return false;
+        if (state.workMode !== 'all' && job.workMode !== state.workMode) return false;
+        if (state.savedOnly && !state.savedIds.includes(job.id)) return false;
+        if (q) {
+          const hay = [job.title, job.company, job.location, job.source, ...job.skills].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).map(job => ({
+        ...job,
+        match: computeMatch(job),
+        isApplied: appliedSet.has(job.id)
+      }));
+
+      filtered.sort((a, b) => {
+        if (state.sortBy === 'match') return b.match.score - a.match.score || a.postedDays - b.postedDays;
+        if (state.sortBy === 'recent') return a.postedDays - b.postedDays || b.match.score - a.match.score;
+        if (state.sortBy === 'salary') return b.salarySort - a.salarySort || b.match.score - a.match.score;
+        return 0;
+      });
+      return filtered;
+    }
+
+    function getEligibleAutoApplyJobs() {
+      const appliedSet = new Set(state.applications.map(a => a.jobId));
+      return state.jobs
+        .filter(j => !appliedSet.has(j.id))
+        .filter(j => state.autoApply.geo === 'all' || j.geo === state.autoApply.geo)
+        .map(j => ({ ...j, match: computeMatch(j), connected: isSourceConnected(j.source) }))
+        .filter(j => j.match.score >= state.autoApply.minMatch)
+        .sort((a, b) => b.match.score - a.match.score);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderAll() {
+      renderNav();
+      renderGeoTabs();
+      renderLocationPills();
+      renderSourceSelect();
+      renderSkills();
+      renderJobs();
+      renderAutoApply();
+      renderApplications();
+      renderProfileForm();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderNav() {
+      const views = ['discover', 'autoapply', 'applications', 'profile'];
+      views.forEach(v => {
+        const sec = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`nav-${v}`);
+        const active = state.view === v;
+        if (sec) sec.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.className = active
+            ? 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold bg-brand-50 text-brand-700 transition-colors flex items-center gap-1.5'
+            : 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors flex items-center gap-1.5';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.mobileNav === state.view;
+        btn.className = active
+          ? 'mobile-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-semibold text-brand-600 bg-brand-50/70'
+          : 'mobile-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium text-slate-500';
+      });
+
+      const dot = document.getElementById('nav-auto-dot');
+      dot.className = state.autoApply.enabled
+        ? 'w-2 h-2 rounded-full bg-emerald-500'
+        : 'w-2 h-2 rounded-full bg-slate-300';
+
+      const badge = document.getElementById('nav-app-count');
+      badge.textContent = state.applications.length;
+      badge.className = state.applications.length > 0
+        ? 'ml-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-brand-600 text-white'
+        : 'ml-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700';
+
+      const mBadge = document.getElementById('mobile-app-count');
+      mBadge.textContent = state.applications.length;
+      mBadge.classList.toggle('hidden', state.applications.length === 0);
+
+      document.body.classList.toggle('mobile-preview-mode', state.mobilePreview);
+      document.getElementById('toggle-mobile-label').textContent = state.mobilePreview ? 'Desktop Web' : 'Mobile App';
+    }
+
+    function renderGeoTabs() {
+      const totalAll = state.jobs.length;
+      const totalIndia = state.jobs.filter(j => j.geo === 'india').length;
+      const totalGlobal = state.jobs.filter(j => j.geo === 'global').length;
+      document.getElementById('count-geo-all').textContent = totalAll;
+      document.getElementById('count-geo-india').textContent = totalIndia;
+      document.getElementById('count-geo-global').textContent = totalGlobal;
+
+      document.querySelectorAll('.geo-tab').forEach(btn => {
+        const active = btn.dataset.geo === state.geo;
+        btn.className = active
+          ? 'geo-tab flex-1 md:flex-none px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-brand-700 shadow-sm'
+          : 'geo-tab flex-1 md:flex-none px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+      });
+
+      const hint = document.getElementById('trusted-sources-hint');
+      if (state.geo === 'india') {
+        hint.textContent = 'India Sources: Naukri, Instahyre, Hirist, Foundit, Wellfound, LinkedIn India';
+      } else if (state.geo === 'global') {
+        hint.textContent = 'Global Sources: Greenhouse, Lever, LinkedIn, Indeed, RemoteOK, Remotive';
+      } else {
+        hint.textContent = 'Sources: Naukri, Instahyre, Hirist, LinkedIn, Greenhouse, Lever, RemoteOK';
+      }
+    }
+
+    function renderLocationPills() {
+      const container = document.getElementById('location-pills');
+      const locs = GEO_LOCATIONS[state.geo] || GEO_LOCATIONS.all;
+      if (!locs.includes(state.location)) state.location = 'All Locations';
+      container.innerHTML = locs.map(loc => {
+        const active = state.location === loc;
+        return `<button type="button" data-loc="${escapeHtml(loc)}" class="loc-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+          active
+            ? 'bg-slate-900 text-white border-slate-900'
+            : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+        }">${escapeHtml(loc)}</button>`;
+      }).join('');
+    }
+
+    function renderSourceSelect() {
+      const sel = document.getElementById('filter-source');
+      const scopedJobs = state.geo === 'all' ? state.jobs : state.jobs.filter(j => j.geo === state.geo);
+      const sources = Array.from(new Set(scopedJobs.map(j => j.source))).sort();
+      if (state.source !== 'all' && !sources.includes(state.source)) state.source = 'all';
+      sel.innerHTML = `<option value="all">All Reliable Portals</option>` +
+        sources.map(s => `<option value="${escapeHtml(s)}" ${state.source === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('');
+    }
+
+    function renderSkills() {
+      document.getElementById('active-skills-count').textContent = `(${state.skills.length} ${state.skills.length === 1 ? 'skill' : 'skills'})`;
+      const list = document.getElementById('skills-chip-list');
+      if (state.skills.length === 0) {
+        list.innerHTML = `<span class="text-xs text-slate-400 italic">No skills added yet. Add skills below or pick a preset to rank jobs.</span>`;
+        return;
+      }
+      list.innerHTML = state.skills.map(sk => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+          ${escapeHtml(sk)}
+          <button type="button" data-remove-skill="${escapeHtml(sk)}" class="remove-skill-btn hover:text-brand-900" aria-label="Remove ${escapeHtml(sk)}">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    function renderJobs() {
+      const jobs = getFilteredJobs();
+      const grid = document.getElementById('jobs-grid');
+      const empty = document.getElementById('jobs-empty');
+      const summary = document.getElementById('results-summary');
+
+      const geoLabel = state.geo === 'all' ? 'India & Global' : (state.geo === 'india' ? 'India' : 'Global');
+      summary.textContent = `Showing ${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'} in ${geoLabel}`;
+
+      const savedBtn = document.getElementById('btn-saved-only');
+      savedBtn.className = state.savedOnly
+        ? 'px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-700 transition-colors flex items-center gap-1.5 text-sm font-medium shrink-0'
+        : 'px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-1.5 text-sm font-medium shrink-0';
+
+      const validSelected = state.selectedIds.filter(id => !state.applications.some(a => a.jobId === id));
+      state.selectedIds = validSelected;
+      const batchBtn = document.getElementById('btn-batch-apply');
+      if (validSelected.length > 0) {
+        batchBtn.classList.remove('hidden');
+        batchBtn.classList.add('inline-flex');
+        document.getElementById('batch-apply-label').textContent = `Direct Apply (${validSelected.length})`;
+      } else {
+        batchBtn.classList.add('hidden');
+        batchBtn.classList.remove('inline-flex');
+      }
+
+      if (jobs.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = jobs.map(job => {
+        const score = job.match.score;
+        const matchBadgeClass = score >= 70
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : score >= 40
+            ? 'bg-amber-50 text-amber-700 border-amber-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200';
+        const isSaved = state.savedIds.includes(job.id);
+        const isChecked = state.selectedIds.includes(job.id);
+        const initials = job.company.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        const geoFlag = job.geo === 'india' ? '🇮🇳' : '🌍';
+
+        return `
+          <article class="bg-white rounded-2xl border ${isChecked ? 'border-brand-500 ring-1 ring-brand-500/30' : 'border-slate-200'} shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                    ${escapeHtml(initials)}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-semibold text-slate-900 text-base leading-snug truncate" title="${escapeHtml(job.title)}">${escapeHtml(job.title)}</h3>
+                    <p class="text-sm text-slate-600 font-medium">${escapeHtml(job.company)}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${matchBadgeClass}">${score}% Match</span>
+                  <button type="button" data-save-id="${job.id}" class="save-job-btn p-1.5 rounded-lg border ${isSaved ? 'bg-amber-50 border-amber-200 text-amber-600' : 'border-slate-200 text-slate-400 hover:text-slate-600'}" aria-label="Save job">
+                    <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 font-medium">
+                  <span>${geoFlag}</span> ${escapeHtml(job.location)}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 font-medium">
+                  ${escapeHtml(job.workMode)}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">
+                  ${escapeHtml(job.salaryDisplay)}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-medium">
+                  via ${escapeHtml(job.source)}
+                </span>
+              </div>
+
+              <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(job.description)}</p>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${job.match.matched.map(s => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; ${escapeHtml(s)}</span>`).join('')}
+                ${job.match.missing.map(s => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(s)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 text-xs text-slate-500 cursor-pointer select-none">
+                <input type="checkbox" data-select-id="${job.id}" class="select-job-cb rounded border-slate-300 text-brand-600 focus:ring-brand-500" ${isChecked ? 'checked' : ''} ${job.isApplied ? 'disabled' : ''} />
+                <span>${job.postedDays === 0 ? 'Today' : `${job.postedDays}d ago`} &middot; ${escapeHtml(job.experience)}</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <button type="button" data-detail-id="${job.id}" class="detail-job-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                  Details
+                </button>
+                ${job.isApplied
+                  ? `<span class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i data-lucide="check" class="w-3.5 h-3.5"></i> Applied</span>`
+                  : `<button type="button" data-apply-id="${job.id}" class="apply-job-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Direct Apply</button>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAutoApply() {
+      document.getElementById('rule-enabled').checked = state.autoApply.enabled;
+      document.getElementById('rule-min-match').value = state.autoApply.minMatch;
+      document.getElementById('rule-min-match-val').textContent = state.autoApply.minMatch + '%';
+      document.getElementById('rule-geo').value = state.autoApply.geo;
+      document.getElementById('rule-cap').value = String(state.autoApply.cap);
+      document.getElementById('rule-resume-label').textContent = state.profile.resumeName;
+
+      const eligible = getEligibleAutoApplyJobs();
+      const readyCount = Math.min(eligible.filter(j => j.connected).length, state.autoApply.cap);
+      document.getElementById('rule-eligible-preview').textContent = `${readyCount} jobs queued (${eligible.length} match rules)`;
+
+      const runBtn = document.getElementById('btn-run-autoapply');
+      runBtn.disabled = state.autoApply.running || !state.autoApply.enabled;
+      runBtn.className = (state.autoApply.running || !state.autoApply.enabled)
+        ? 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-300 text-slate-600 text-sm font-semibold cursor-not-allowed'
+        : 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors';
+      document.getElementById('run-autoapply-label').textContent = state.autoApply.running ? 'Running Auto-Apply...' : `Run Auto-Apply (${readyCount})`;
+
+      const connectedCount = state.autoApply.connectors.filter(c => c.connected).length;
+      document.getElementById('connected-count-label').textContent = `${connectedCount} / ${state.autoApply.connectors.length} Connected`;
+
+      document.getElementById('connectors-grid').innerHTML = state.autoApply.connectors.map(c => `
+        <div class="p-3 rounded-xl border ${c.connected ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/50'} flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(c.name)}</p>
+            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(c.region)} &middot; ${escapeHtml(c.type)}</p>
+          </div>
+          <button type="button" data-connector-id="${escapeHtml(c.id)}" class="toggle-connector-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+            c.connected
+              ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+              : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+          }">${c.connected ? 'Connected' : 'Connect'}</button>
+        </div>
+      `).join('');
+
+      const logEl = document.getElementById('autoapply-log');
+      logEl.innerHTML = state.autoApply.logs.map(line => `<div class="${line.includes('✓') ? 'text-emerald-400' : line.includes('SKIP') ? 'text-amber-300' : 'text-slate-300'}">${escapeHtml(line)}</div>`).join('');
+    }
+
+    function appendAutoLog(line) {
+      const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      state.autoApply.logs.unshift(`[${ts}] ${line}`);
+      if (state.autoApply.logs.length > 40) state.autoApply.logs.pop();
+      saveState();
+      renderAutoApply();
+    }
+
+    function runAutoApplyEngine() {
+      if (state.autoApply.running || !state.autoApply.enabled) return;
+      const eligible = getEligibleAutoApplyJobs();
+      if (eligible.length === 0) {
+        appendAutoLog('No unapplied jobs match your current minimum skill % and geography rules.');
+        showToast('No new eligible jobs match your Auto-Apply rules.');
+        return;
+      }
+
+      state.autoApply.running = true;
+      renderAutoApply();
+      appendAutoLog(`Scanning ${eligible.length} matched roles (min ${state.autoApply.minMatch}% match, cap ${state.autoApply.cap})...`);
+
+      const queue = [];
+      let skipped = 0;
+      for (const job of eligible) {
+        if (!job.connected) {
+          skipped++;
+          appendAutoLog(`SKIP ${job.company} (${job.title}) — ${job.source} connector is paused.`);
+          continue;
+        }
+        if (queue.length < state.autoApply.cap) queue.push(job);
+      }
+
+      if (queue.length === 0) {
+        state.autoApply.running = false;
+        appendAutoLog('All matching jobs were on disconnected portals. Connect a portal above and retry.');
+        renderAll();
+        return;
+      }
+
+      queue.forEach((job, idx) => {
+        setTimeout(() => {
+          appendAutoLog(`Auto-filling ${job.company} (${job.title}) via ${job.source} with ${state.profile.resumeName}...`);
+          setTimeout(() => {
+            recordApplication(job, job.match.score, 'Auto-Apply');
+            appendAutoLog(`✓ Submitted to ${job.company} via ${job.source} (${job.match.score}% match).`);
+            if (idx === queue.length - 1) {
+              state.autoApply.running = false;
+              renderAll();
+              showToast(`Auto-Apply submitted ${queue.length} ${queue.length === 1 ? 'application' : 'applications'}!`);
+            } else {
+              renderNav();
+              renderJobs();
+              renderApplications();
+            }
+          }, 300);
+        }, idx * 550);
+      });
+    }
+
+    function detectAtsFromUrl(url) {
+      const u = url.toLowerCase();
+      if (u.includes('greenhouse.io')) return 'Greenhouse ATS';
+      if (u.includes('lever.co')) return 'Lever ATS';
+      if (u.includes('ashbyhq.com')) return 'Ashby ATS';
+      if (u.includes('myworkdayjobs.com') || u.includes('workday')) return 'Workday Portal';
+      if (u.includes('naukri.com')) return 'Naukri Portal';
+      if (u.includes('linkedin.com')) return 'LinkedIn Easy Apply';
+      if (u.includes('instahyre.com')) return 'Instahyre';
+      return 'Company Career Portal';
+    }
+
+    function renderApplications() {
+      const list = document.getElementById('applications-list');
+      const empty = document.getElementById('applications-empty');
+      const apps = state.applications;
+
+      document.getElementById('stat-total').textContent = apps.length;
+      document.getElementById('stat-india').textContent = apps.filter(a => a.geo === 'india').length;
+      document.getElementById('stat-global').textContent = apps.filter(a => a.geo === 'global').length;
+      const avg = apps.length ? Math.round(apps.reduce((sum, a) => sum + a.matchScore, 0) / apps.length) : 0;
+      document.getElementById('stat-avg-match').textContent = `${avg}%`;
+
+      if (apps.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const statuses = ['Submitted', 'Under Review', 'Interview Scheduled', 'Offer', 'Rejected'];
+      list.innerHTML = apps.map(app => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-semibold text-slate-900 text-base">${escapeHtml(app.title)}</h3>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">via ${escapeHtml(app.source)}</span>
+              ${app.method === 'Auto-Apply' ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Auto-Applied</span>` : ''}
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${app.matchScore}% Match</span>
+            </div>
+            <p class="text-sm text-slate-600">${escapeHtml(app.company)} &middot; ${app.geo === 'india' ? '🇮🇳' : '🌍'} ${escapeHtml(app.location)}</p>
+            <p class="text-xs text-slate-400">Ref: ${escapeHtml(app.refId)} &middot; Applied ${escapeHtml(app.appliedAt)} &middot; Resume: ${escapeHtml(app.resumeName)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select data-status-id="${app.jobId}" class="app-status-select px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500/30">
+              ${statuses.map(st => `<option value="${st}" ${app.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+            <button type="button" data-withdraw-id="${app.jobId}" class="withdraw-app-btn px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors">
+              Withdraw
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProfileForm() {
+      document.getElementById('prof-name').value = state.profile.name || '';
+      document.getElementById('prof-email').value = state.profile.email || '';
+      document.getElementById('prof-phone').value = state.profile.phone || '';
+      document.getElementById('prof-location').value = state.profile.location || '';
+      document.getElementById('prof-exp').value = state.profile.experience || '';
+      document.getElementById('prof-notice').value = state.profile.notice || '30 Days';
+      document.getElementById('prof-linkedin').value = state.profile.linkedin || '';
+      document.getElementById('prof-resume-name').textContent = state.profile.resumeName || 'Resume_2026.pdf';
+    }
+
+    function openModal(title, subtitle, bodyHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-subtitle').textContent = subtitle;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    function openInstallModal() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt = null;
+        return;
+      }
+      const html = `
+        <div class="space-y-4 text-sm text-slate-600">
+          <p>SkillBridge is built as a responsive <strong>Web + Mobile App (PWA)</strong>. You can install it on your phone or desktop right from your browser:</p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900 mb-0.5">Android (Chrome)</p>
+              <p>Tap the browser menu (&#8942;) and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900 mb-0.5">iPhone / iPad (Safari)</p>
+              <p>Tap the <strong>Share</strong> icon and select <strong>Add to Home Screen</strong>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900 mb-0.5">Desktop (Chrome / Edge)</p>
+              <p>Click the <strong>Install</strong> icon in the right side of your address bar to launch SkillBridge as a standalone desktop app.</p>
+            </div>
+          </div>
+          <div class="flex justify-end pt-1">
+            <button type="button" id="install-close-btn" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Got it</button>
+          </div>
+        </div>
+      `;
+      openModal('Install SkillBridge App', 'Web, Android, iOS & Desktop', html);
+      document.getElementById('install-close-btn').addEventListener('click', closeModal);
+    }
+
+    function openDetailModal(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+      const match = computeMatch(job);
+      const isApplied = state.applications.some(a => a.jobId === job.id);
+      const html = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-medium">${job.geo === 'india' ? '🇮🇳 India' : '🌍 Global'} &middot; ${escapeHtml(job.location)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-medium">${escapeHtml(job.workMode)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">${escapeHtml(job.salaryDisplay)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-semibold">Portal: ${escapeHtml(job.source)}</span>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Role Overview</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(job.description)}</p>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Skill Breakdown (${match.score}% Match)</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${match.matched.map(s => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; ${escapeHtml(s)}</span>`).join('')}
+              ${match.missing.map(s => `<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">+ ${escapeHtml(s)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+            <button type="button" id="detail-close-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200">Close</button>
+            ${isApplied
+              ? `<span class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-700">Already Applied</span>`
+              : `<button type="button" id="detail-apply-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Proceed to Direct Apply</button>`
+            }
+          </div>
+        </div>
+      `;
+      openModal(job.title, `${job.company} · ${job.experience}`, html);
+      document.getElementById('detail-close-btn').addEventListener('click', closeModal);
+      const applyBtn = document.getElementById('detail-apply-btn');
+      if (applyBtn) applyBtn.addEventListener('click', () => openDirectApplyModal(job.id));
+    }
+
+    function openDirectApplyModal(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+      const match = computeMatch(job);
+      const defaultNote = `Hi ${job.company} Hiring Team,\n\nI'm excited to apply for the ${job.title} role. With ${state.profile.experience} of experience and strong hands-on skills in ${match.matched.length ? match.matched.join(', ') : state.skills.slice(0, 3).join(', ')}, I'd love to contribute to your team.\n\nBest,\n${state.profile.name}`;
+
+      const html = `
+        <form id="direct-apply-form" class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-900">Auto-filled Candidate Profile</span>
+              <span class="text-emerald-700 font-semibold">${match.score}% Skill Match</span>
+            </div>
+            <p class="text-slate-600">${escapeHtml(state.profile.name)} &middot; ${escapeHtml(state.profile.email)} &middot; ${escapeHtml(state.profile.phone)}</p>
+            <p class="text-slate-500">Resume: <strong class="text-slate-700">${escapeHtml(state.profile.resumeName)}</strong> &middot; Notice: ${escapeHtml(state.profile.notice)}</p>
+          </div>
+
+          <div>
+            <label for="apply-note" class="block text-xs font-semibold text-slate-700 mb-1">Tailored Pitch (Sent with ATS Payload)</label>
+            <textarea id="apply-note" rows="4" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">${escapeHtml(defaultNote)}</textarea>
+          </div>
+
+          <div id="apply-progress" class="hidden p-3.5 rounded-xl bg-brand-50 border border-brand-200 text-xs font-medium text-brand-800 space-y-1.5"></div>
+
+          <div class="pt-2 flex items-center justify-end gap-2">
+            <button type="button" id="apply-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+            <button type="submit" id="apply-submit-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Submit Direct Application</span>
+            </button>
+          </div>
+        </form>
+      `;
+      openModal(`Direct Apply — ${job.company}`, `${job.title} via ${job.source}`, html);
+
+      document.getElementById('apply-cancel-btn').addEventListener('click', closeModal);
+      document.getElementById('direct-apply-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('apply-submit-btn');
+        const prog = document.getElementById('apply-progress');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        prog.classList.remove('hidden');
+        prog.innerHTML = `<p>1. Verifying profile &amp; ${escapeHtml(state.profile.resumeName)}...</p>`;
+
+        setTimeout(() => {
+          prog.innerHTML += `<p>2. Dispatching direct ATS payload to ${escapeHtml(job.source)}...</p>`;
+        }, 350);
+
+        setTimeout(() => {
+          recordApplication(job, match.score, 'Direct Apply');
+          closeModal();
+          renderAll();
+          showToast(`Directly applied to ${job.company} (${job.title}) via ${job.source}`);
+        }, 800);
+      });
+    }
+
+    function openBatchApplyModal() {
+      const jobs = state.jobs.filter(j => state.selectedIds.includes(j.id) && !state.applications.some(a => a.jobId === j.id));
+      if (jobs.length === 0) return;
+
+      const html = `
+        <div class="space-y-4">
+          <p class="text-sm text-slate-600">Review the <strong>${jobs.length}</strong> selected roles. SkillBridge will dispatch your saved profile and resume (${escapeHtml(state.profile.resumeName)}) to each portal.</p>
+          <ul class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden max-h-56 overflow-y-auto">
+            ${jobs.map(j => `
+              <li class="px-3.5 py-2.5 flex items-center justify-between text-xs bg-white">
+                <div>
+                  <p class="font-semibold text-slate-900">${escapeHtml(j.title)}</p>
+                  <p class="text-slate-500">${escapeHtml(j.company)} &middot; ${escapeHtml(j.location)} &middot; via ${escapeHtml(j.source)}</p>
+                </div>
+                <span class="font-bold text-emerald-700">${computeMatch(j).score}%</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="batch-cancel" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+            <button type="button" id="batch-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm">
+              Direct Apply to All (${jobs.length})
+            </button>
+          </div>
+        </div>
+      `;
+      openModal('Batch Direct Apply', `Submitting ${jobs.length} applications`, html);
+      document.getElementById('batch-cancel').addEventListener('click', closeModal);
+      document.getElementById('batch-confirm').addEventListener('click', () => {
+        jobs.forEach(j => recordApplication(j, computeMatch(j).score, 'Direct Apply'));
+        state.selectedIds = [];
+        closeModal();
+        renderAll();
+        showToast(`Directly applied to ${jobs.length} jobs!`);
+      });
+    }
+
+    function recordApplication(job, matchScore, method = 'Direct Apply') {
+      if (state.applications.some(a => a.jobId === job.id)) return;
+      const refId = 'SB-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      state.applications.unshift({
+        jobId: job.id,
+        title: job.title,
+        company: job.company,
+        geo: job.geo,
+        location: job.location,
+        source: job.source,
+        matchScore,
+        method,
+        status: 'Submitted',
+        refId,
+        resumeName: state.profile.resumeName,
+        appliedAt: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+      state.selectedIds = state.selectedIds.filter(id => id !== job.id);
+      saveState();
+    }
+
+    async function fetchLiveRemoteJobs() {
+      const btn = document.getElementById('btn-sync-live');
+      const label = document.getElementById('sync-live-label');
+      if (state.liveFetched) {
+        showToast('Live global remote listings are already synced.');
+        return;
+      }
+      btn.disabled = true;
+      label.textContent = 'Syncing...';
+      try {
+        const res = await fetch('https://remotive.com/api/remote-jobs?limit=8');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const incoming = (data.jobs || []).slice(0, 6).map((item, idx) => {
+          const locText = item.candidate_required_location || 'Remote Worldwide';
+          const isIndia = /india/i.test(locText);
+          const tags = Array.isArray(item.tags) && item.tags.length
+            ? item.tags.slice(0, 5).map(t => t.charAt(0).toUpperCase() + t.slice(1))
+            : ['Remote', 'Software', 'APIs'];
+          return {
+            id: 'live-' + (item.id || idx),
+            title: item.title || 'Remote Role',
+            company: item.company_name || 'Global Tech',
+            geo: isIndia ? 'india' : 'global',
+            location: isIndia ? 'Remote India' : 'Remote Worldwide',
+            workMode: 'Remote',
+            salaryDisplay: item.salary || 'Competitive (Global)',
+            salarySort: 145,
+            source: 'Remotive (Live)',
+            postedDays: 0,
+            experience: item.job_type ? item.job_type.replace('_', ' ') : 'Full-time',
+            skills: tags,
+            description: (item.category ? `[${item.category}] ` : '') + 'Live remote listing fetched via Remotive public API.'
+          };
+        });
+        if (incoming.length > 0) {
+          state.jobs = [...incoming, ...state.jobs];
+          state.liveFetched = true;
+          label.textContent = 'Live Jobs Synced';
+          renderAll();
+          showToast(`Synced ${incoming.length} live remote jobs from Remotive!`);
+        } else {
+          throw new Error('No jobs returned');
+        }
+      } catch (err) {
+        label.textContent = 'Fetch Live Remote Jobs';
+        showToast('Live API unavailable right now — showing curated India & Global listings.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function exportApplicationsCSV() {
+      if (state.applications.length === 0) {
+        showToast('No applications to export yet.');
+        return;
+      }
+      const headers = ['Ref ID', 'Role', 'Company', 'Region', 'Location', 'Source Portal', 'Method', 'Skill Match %', 'Status', 'Applied At'];
+      const rows = state.applications.map(a => [
+        a.refId, a.title, a.company, a.geo.toUpperCase(), a.location, a.source, a.method || 'Direct Apply', a.matchScore + '%', a.status, a.appliedAt
+      ]);
+      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'skillbridge-applications.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported applications to CSV.');
+    }
+
+    // Event Wiring
+    document.getElementById('nav-discover').addEventListener('click', () => { state.view = 'discover'; renderAll(); });
+    document.getElementById('nav-autoapply').addEventListener('click', () => { state.view = 'autoapply'; renderAll(); });
+    document.getElementById('nav-applications').addEventListener('click', () => { state.view = 'applications'; renderAll(); });
+    document.getElementById('nav-profile').addEventListener('click', () => { state.view = 'profile'; renderAll(); });
+    document.getElementById('btn-go-discover').addEventListener('click', () => { state.view = 'discover'; renderAll(); });
+    document.getElementById('btn-sync-live').addEventListener('click', fetchLiveRemoteJobs);
+    document.getElementById('btn-export-csv').addEventListener('click', exportApplicationsCSV);
+    document.getElementById('btn-install-pwa').addEventListener('click', openInstallModal);
+
+    document.getElementById('btn-toggle-mobile').addEventListener('click', () => {
+      state.mobilePreview = !state.mobilePreview;
+      renderNav();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('mobile-bottom-nav').addEventListener('click', e => {
+      const btn = e.target.closest('.mobile-nav-btn');
+      if (!btn) return;
+      state.view = btn.dataset.mobileNav;
+      renderAll();
+    });
+
+    document.querySelectorAll('.geo-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.geo = btn.dataset.geo;
+        state.location = 'All Locations';
+        state.source = 'all';
+        renderAll();
+      });
+    });
+
+    document.getElementById('location-pills').addEventListener('click', e => {
+      const btn = e.target.closest('.loc-pill');
+      if (!btn) return;
+      state.location = btn.dataset.loc;
+      renderAll();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset;
+        state.skills = [...PRESETS[key]];
+        saveState();
+        renderAll();
+        showToast(`Loaded ${btn.textContent} skill preset.`);
+      });
+    });
+
+    document.getElementById('add-skill-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('skill-input');
+      const parts = input.value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!parts.length) return;
+      parts.forEach(p => {
+        if (!state.skills.some(existing => existing.toLowerCase() === p.toLowerCase())) {
+          state.skills.push(p);
+        }
+      });
+      input.value = '';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('skills-chip-list').addEventListener('click', e => {
+      const btn = e.target.closest('.remove-skill-btn');
+      if (!btn) return;
+      const target = btn.dataset.removeSkill;
+      state.skills = state.skills.filter(s => s !== target);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderJobs();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('filter-source').addEventListener('change', e => {
+      state.source = e.target.value;
+      renderJobs();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('filter-mode').addEventListener('change', e => {
+      state.workMode = e.target.value;
+      renderJobs();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', e => {
+      state.sortBy = e.target.value;
+      renderJobs();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('btn-saved-only').addEventListener('click', () => {
+      state.savedOnly = !state.savedOnly;
+      renderJobs();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.geo = 'all';
+      state.location = 'All Locations';
+      state.source = 'all';
+      state.workMode = 'all';
+      state.search = '';
+      state.savedOnly = false;
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-mode').value = 'all';
+      renderAll();
+    });
+
+    document.getElementById('btn-select-top').addEventListener('click', () => {
+      const topIds = getFilteredJobs().filter(j => !j.isApplied && j.match.score >= 60).map(j => j.id);
+      if (topIds.length === 0) {
+        showToast('No unapplied jobs with 60%+ match in this view.');
+        return;
+      }
+      state.selectedIds = Array.from(new Set([...state.selectedIds, ...topIds]));
+      renderJobs();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('btn-batch-apply').addEventListener('click', openBatchApplyModal);
+
+    // Auto-Apply Engine Listeners
+    document.getElementById('rule-enabled').addEventListener('change', e => {
+      state.autoApply.enabled = e.target.checked;
+      saveState();
+      renderNav();
+      renderAutoApply();
+    });
+
+    document.getElementById('rule-min-match').addEventListener('input', e => {
+      state.autoApply.minMatch = Number(e.target.value);
+      saveState();
+      renderAutoApply();
+    });
+
+    document.getElementById('rule-geo').addEventListener('change', e => {
+      state.autoApply.geo = e.target.value;
+      saveState();
+      renderAutoApply();
+    });
+
+    document.getElementById('rule-cap').addEventListener('change', e => {
+      state.autoApply.cap = Number(e.target.value);
+      saveState();
+      renderAutoApply();
+    });
+
+    document.getElementById('btn-run-autoapply').addEventListener('click', runAutoApplyEngine);
+
+    document.getElementById('connectors-grid').addEventListener('click', e => {
+      const btn = e.target.closest('.toggle-connector-btn');
+      if (!btn) return;
+      const conn = state.autoApply.connectors.find(c => c.id === btn.dataset.connectorId);
+      if (conn) {
+        conn.connected = !conn.connected;
+        saveState();
+        appendAutoLog(`${conn.connected ? 'Connected' : 'Disconnected'} ${conn.name} (${conn.type}).`);
+        renderAutoApply();
+      }
+    });
+
+    document.getElementById('btn-clear-log').addEventListener('click', () => {
+      state.autoApply.logs = ['[READY] Log cleared.'];
+      saveState();
+      renderAutoApply();
+    });
+
+    document.getElementById('portal-url').addEventListener('input', e => {
+      const val = e.target.value.trim();
+      const badge = document.getElementById('portal-ats-detected');
+      if (val.length > 8) {
+        badge.textContent = 'Detected ATS: ' + detectAtsFromUrl(val);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('company-portal-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const url = document.getElementById('portal-url').value.trim();
+      const company = document.getElementById('portal-company').value.trim();
+      const title = document.getElementById('portal-role').value.trim();
+      const geo = document.getElementById('portal-geo').value;
+      const location = document.getElementById('portal-loc').value.trim() || (geo === 'india' ? 'India' : 'Remote Worldwide');
+      const ats = detectAtsFromUrl(url);
+
+      const customJob = {
+        id: 'portal-' + Date.now(),
+        title,
+        company,
+        geo,
+        location,
+        source: ats
+      };
+      appendAutoLog(`Opening ${ats} (${url})...`);
+      appendAutoLog(`Auto-filling ${state.profile.name}, ${state.profile.email}, & ${state.profile.resumeName}...`);
+      recordApplication(customJob, 85, 'Auto-Apply');
+      appendAutoLog(`✓ Submitted directly to ${company} (${title}) via ${ats}.`);
+      e.target.reset();
+      document.getElementById('portal-ats-detected').classList.add('hidden');
+      renderAll();
+      showToast(`Auto-applied to ${company} via ${ats}!`);
+    });
+
+    document.getElementById('jobs-grid').addEventListener('click', e => {
+      const applyBtn = e.target.closest('.apply-job-btn');
+      if (applyBtn) {
+        openDirectApplyModal(applyBtn.dataset.applyId);
+        return;
+      }
+      const detailBtn = e.target.closest('.detail-job-btn');
+      if (detailBtn) {
+        openDetailModal(detailBtn.dataset.detailId);
+        return;
+      }
+      const saveBtn = e.target.closest('.save-job-btn');
+      if (saveBtn) {
+        const id = saveBtn.dataset.saveId;
+        if (state.savedIds.includes(id)) state.savedIds = state.savedIds.filter(x => x !== id);
+        else state.savedIds.push(id);
+        saveState();
+        renderJobs();
+        if (window.lucide) lucide.createIcons();
+      }
+    });
+
+    document.getElementById('jobs-grid').addEventListener('change', e => {
+      const cb = e.target.closest('.select-job-cb');
+      if (!cb) return;
+      const id = cb.dataset.selectId;
+      if (cb.checked) {
+        if (!state.selectedIds.includes(id)) state.selectedIds.push(id);
+      } else {
+        state.selectedIds = state.selectedIds.filter(x => x !== id);
+      }
+      renderJobs();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('applications-list').addEventListener('change', e => {
+      const sel = e.target.closest('.app-status-select');
+      if (!sel) return;
+      const app = state.applications.find(a => a.jobId === sel.dataset.statusId);
+      if (app) {
+        app.status = sel.value;
+        saveState();
+        showToast(`Updated ${app.company} status to ${app.status}.`);
+      }
+    });
+
+    document.getElementById('applications-list').addEventListener('click', e => {
+      const btn = e.target.closest('.withdraw-app-btn');
+      if (!btn) return;
+      const id = btn.dataset.withdrawId;
+      state.applications = state.applications.filter(a => a.jobId !== id);
+      saveState();
+      renderAll();
+      showToast('Application withdrawn.');
+    });
+
+    document.getElementById('prof-resume-input').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.profile.resumeName = file.name;
+      document.getElementById('prof-resume-name').textContent = file.name;
+      saveState();
+      showToast(`Attached ${file.name} for Direct & Auto-Apply.`);
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.profile = {
+        ...state.profile,
+        name: document.getElementById('prof-name').value.trim(),
+        email: document.getElementById('prof-email').value.trim(),
+        phone: document.getElementById('prof-phone').value.trim(),
+        location: document.getElementById('prof-location').value.trim(),
+        experience: document.getElementById('prof-exp').value.trim(),
+        notice: document.getElementById('prof-notice').value,
+        linkedin: document.getElementById('prof-linkedin').value.trim()
+      };
+      saveState();
+      showToast('Direct-Apply profile saved!');
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', e => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

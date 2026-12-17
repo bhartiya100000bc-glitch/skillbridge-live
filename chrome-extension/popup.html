@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SkillBridge Autofill</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; width: 300px; margin: 0; padding: 14px; background: #f8fafc; color: #0f172a; }
+    h1 { font-size: 15px; margin: 0 0 10px; color: #4f46e5; }
+    label { display: block; font-size: 11px; font-weight: 600; margin: 8px 0 3px; color: #334155; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; padding: 8px 10px; border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    #save-btn { background: #e2e8f0; color: #0f172a; }
+    #fill-btn { background: #4f46e5; color: #fff; }
+    #status { font-size: 11px; color: #059669; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <h1>SkillBridge Direct Autofill</h1>
+  <label>Full Name</label>
+  <input id="name" placeholder="Aarav Sharma" />
+  <label>Email</label>
+  <input id="email" type="email" placeholder="you@example.com" />
+  <label>Phone</label>
+  <input id="phone" placeholder="+91 98765 43210" />
+  <label>Location</label>
+  <input id="location" placeholder="Bengaluru, India" />
+  <label>LinkedIn URL</label>
+  <input id="linkedin" placeholder="https://linkedin.com/in/yourprofile" />
+  <div class="row">
+    <button id="save-btn" type="button">Save Profile</button>
+    <button id="fill-btn" type="button">Autofill Page</button>
+  </div>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

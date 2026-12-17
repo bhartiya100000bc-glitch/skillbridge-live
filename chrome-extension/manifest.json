@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "SkillBridge Direct-Apply Autofill",
+  "version": "1.0.0",
+  "description": "One-click autofill for company career portals (Greenhouse, Lever, Workday, Ashby, Naukri, LinkedIn).",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SkillBridge Autofill"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://boards.greenhouse.io/*",
+        "*://job-boards.greenhouse.io/*",
+        "*://jobs.lever.co/*",
+        "*://jobs.ashbyhq.com/*",
+        "*://*.myworkdayjobs.com/*",
+        "*://*.naukri.com/*",
+        "*://*.linkedin.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
